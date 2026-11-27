@@ -1,0 +1,12 @@
+# Run after installing packages. Source app without launching the browser.
+invisible(source('app.R',local=FALSE))
+stopifnot(isTRUE(all.equal(rolling_sma(1:5,3),c(NA,NA,2,3,4))))
+stopifnot(all(rsi(1:20)[15:20]==100),all(rsi(rep(5,20))[15:20]==50))
+stopifnot(all(macd(rep(5,20))$histogram==0))
+d <- fetch_data('AAPL',as.Date('2025-11-26'),as.Date('2026-11-25'),'Assignment 5 CSV')
+w <- aggregate_bars(d,'Weekly'); m <- aggregate_bars(d,'Monthly')
+stopifnot(nrow(d)>nrow(w),nrow(w)>nrow(m),sum(d$Volume)==sum(w$Volume),sum(d$Volume)==sum(m$Volume))
+x <- data.frame(Close=c(3,2,1,4,5,1,0)); z <- add_indicators(x,1,2,'Crossover')
+stopifnot(identical(z$Signal,c('Hold','Hold','Hold','Buy','Hold','Sell','Hold')))
+cat('All included dashboard calculation tests passed.\n')
+cat('AAPL daily:',nrow(d),'weekly:',nrow(w),'monthly:',nrow(m),'\n')
